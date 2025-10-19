@@ -3,6 +3,8 @@ import { useState } from "react";
 import { Link } from 'react-router-dom';
 import axios from 'axios';
 import { useNavigate } from "react-router-dom";
+import './styles/login.css';
+
 
 function Blogin() {
     const [email, setEmail] = useState();
@@ -16,8 +18,8 @@ function Blogin() {
         axios.post('http://localhost:3001/bloodcentrelogin', { email, password })
             .then(res => {
                 console.log(res);
-                if (res.data === "Success") {
-                    navigate('/bhome');
+                if (res.data.message === "Success") {
+                    navigate(`/bhome/${res.data.user._id}`);
                 } else {
                     setError("Invalid email or password");
                 }

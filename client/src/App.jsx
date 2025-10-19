@@ -7,6 +7,7 @@ import DonorProfile from './home'
 import BloodCenterProfile from './bhome'
 import Blogin from './bloodcentrelogin'
 
+
 function App() {
   
 
@@ -17,7 +18,8 @@ function App() {
         <Route path='/login' element={<Login/>}></Route>
         <Route path='/home' element={<DonorProfile/>}></Route>
         <Route path='/bloodcentrelogin' element={<Blogin/>}></Route>
-        <Route path='/bhome' element={<BloodCenterProfile/>}></Route>
+        <Route path='/bhome/:id' element={<BloodCenterProfile/>}></Route>
+        
       </Routes>
     </BrowserRouter>
   )

@@ -3,6 +3,8 @@ import { useState } from "react";
 import { Link } from 'react-router-dom';
 import axios from 'axios';
 import { useNavigate } from "react-router-dom";
+import './styles/login.css';
+
 
 function Login() {
     const [email, setEmail] = useState();
@@ -16,7 +18,9 @@ function Login() {
         axios.post('http://localhost:3001/login', { email, password })
             .then(res => {
                 console.log(res);
-                if (res.data === "Success") {
+                if (res.data.message === "Success") {
+                    const user_id = res.data.user._id; // Assuming the user ID is returned in the response
+                    localStorage.setItem('donorId', user_id); 
                     navigate('/home');
                 } else {
                     setError("Invalid email or password");

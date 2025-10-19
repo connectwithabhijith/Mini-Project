@@ -1,6 +1,8 @@
 import { useState } from "react";
 import { Link } from 'react-router-dom';
 import axios from 'axios';
+import './styles/signup.css';
+
 
 const districts = {
     "Thiruvananthapuram": [
@@ -134,7 +136,7 @@ function Signup() {
     };
 
     return (
-        <div className="d-flex justify-content-center align-items-center bg-secondary vh-100">
+        <div className="d-flex justify-content-center align-items-center bg-secondary min-vh-100">
             <div className="bg-white p-3 rounded w-75">
                 <h2>Donor Registration</h2>
                 <form onSubmit={handleSubmit}>

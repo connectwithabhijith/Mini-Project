@@ -15,47 +15,42 @@ const UserSchema = new mongoose.Schema({
     lastDonation: Date,
     availability: { type: String, required: true },
     nextAvailableDate: Date
-}, { timestamps: true});
+}, { 
+    timestamps: true, 
+    collection: 'collectiondonor' // Merge options here
+});
+
+
 
 const CentreSchema = new mongoose.Schema({
     email: { type: String, required: true, unique: true },
     password: { type: String, required: true },
-},{collection:"bloodcentre"});
+    district: { type: String},
+    taluk: { type: String}
+},{collection: 'collectionblood'});
 
-const BloodCentreSchema = new mongoose.Schema({
-    centerName: { type: String, required: true },
-    email: { type: String, required: true, unique: true },
-    password: { type: String, required: true },
-    district: { type: String, required: true },
-    taluk: { type: String, required: true },
-    address: { type: String, required: true },
-    contactNumber: { type: String, required: true },
-    licenseNumber: { type: String, required: true, unique: true },
-    centerType: { type: String, required: true, enum: ['Government', 'Private', 'Charity'] },
-    isApproved: { type: Boolean, default: false },
-    bloodStock: [{
-      group: { type: String, required: true },
-      units: { type: Number, default: 0 }
-    }]
-  }, { timestamps: true },{collection:"bloodcentreprofile"});
-
-  // Pre-save hook to initialize blood stock
-BloodCentreSchema.pre('save', function(next) {
-    if (this.isNew) {
-      const bloodGroups = ['A+', 'A-', 'B+', 'B-', 'AB+', 'AB-', 'O+', 'O-'];
-      this.bloodStock = bloodGroups.map(group => ({ group, units: 0 }));
-    }
-    next();
-  });
+const BloodStockSchema = new mongoose.Schema({
+    bloodgroup: { type: String, required: true },
+    available_units: { type: Number, required: true },
+    status: { type: String, default: 'Available' },
+    last_update: { type: Date, default: Date.now },
+    centreId: { type: mongoose.Schema.Types.ObjectId, ref: 'collectionblood', required: true }
+},{collection: 'bloodstock'});
 
 
+const DonorRequestSchema = new mongoose.Schema({
+    donorId: { type: mongoose.Schema.Types.ObjectId, ref: 'collectiondonor', required: true },
+    bloodCenterId: { type: mongoose.Schema.Types.ObjectId, ref: 'collectionblood', required: true },
+    bloodGroup: { type: String, required: true },
+    requestDate: { type: Date, default: Date.now },
+    status: { type: String, enum: ['pending', 'accepted', 'declined'], default: 'pending' }
+}, { timestamps: true, collection: 'donorRequest' });
 
 
+const CentreModel= mongoose.model("collectionblood",CentreSchema)
+const UserModel = mongoose.model("collectiondonor",UserSchema)
+const BloodStockModel = mongoose.model("bloodstock", BloodStockSchema);
+const DonorRequestModel = mongoose.model("donorRequest", DonorRequestSchema);
 
-const CentreModel= mongoose.model("bloodcentre",CentreSchema)
-const UserModel = mongoose.model("miniproject",UserSchema)
-const BloodCentreModel = mongoose.model("bloodcentreprofile",BloodCentreSchema);
-
-
-module.exports = { UserModel, CentreModel,BloodCentreModel}; // Export both models as an object
+module.exports = { UserModel, CentreModel, BloodStockModel,DonorRequestModel}; // Export both models as an object
 
